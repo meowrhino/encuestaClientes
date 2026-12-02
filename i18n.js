@@ -118,7 +118,8 @@ const I18N = {
 let currentLang = 'es';
 
 function detectLang() {
-  const stored = localStorage.getItem('lang');
+  let stored = null;
+  try { stored = localStorage.getItem('encuestaClientes:lang'); } catch {}
   if (stored && I18N[stored]) return stored;
   const nav = (navigator.language || '').toLowerCase();
   if (nav.startsWith('ca')) return 'ca';
@@ -133,7 +134,7 @@ function t(key) {
 function setLang(lang) {
   if (!I18N[lang]) return;
   currentLang = lang;
-  localStorage.setItem('lang', lang);
+  try { localStorage.setItem('encuestaClientes:lang', lang); } catch {}
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => {
     el.textContent = t(el.dataset.i18n);
